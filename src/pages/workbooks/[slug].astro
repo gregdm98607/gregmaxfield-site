@@ -1,22 +1,27 @@
 ---
-// One short page per workbook. Facts come from src/data/books.json (synced from OGF_Content_Registry);
-// depth lives on operationgrannyfiles.com.
+// One short page per workbook. Facts for WB1-WB3 come from src/data/books.json (synced from OGF_Content_Registry);
+// copy overrides and the two high-school workbooks (WB4, WB5) come from src/data/workbooks_tab.json
+// (W-CCO-746 / W-CTO-1102). Depth lives on operationgrannyfiles.com.
 import Layout from '../../layouts/Base.astro';
 import { books, buyWorkbook } from '../../data/buy';
-import gumroad from '../../data/gumroad.json';
+import tab from '../../data/workbooks_tab.json';
 
 export function getStaticPaths() {
-  return books.workbooks.map((wb) => ({ params: { slug: wb.slug }, props: { wb } }));
+  return tab.workbooks.map((t: any) => {
+    const base: any = books.workbooks.find((b: any) => b.slug === t.slug) ?? {};
+    const wb = { ...base, ...t };
+    return { params: { slug: wb.slug }, props: { wb } };
+  });
 }
 const { wb } = Astro.props;
-const fullTitle = `${wb.title}: Operation Granny Files Homeschool Workbook ${wb.volume}`;
+const fullTitle = `${wb.title}${wb.subtitle ? `: ${wb.subtitle}` : ''}: Operation Granny Files Homeschool Workbook ${wb.volume}`;
 const isbn13 = wb.isbn;
-const pdfUrl = (gumroad.workbooks as Record<string, string>)[String(wb.volume)];
+const pdfUrl = wb.pdf_url;
 const jsonLd = [{
   '@type': 'Book',
   name: fullTitle,
   author: { '@type': 'Person', name: 'Greg Maxfield' },
-  isbn: wb.isbn,
+  ...(isbn13 ? { isbn: isbn13 } : {}),
   bookFormat: 'https://schema.org/Paperback',
   isPartOf: { '@type': 'BookSeries', name: wb.series },
   publisher: { '@type': 'Organization', name: 'Silver Sage Books' },
@@ -25,36 +30,42 @@ const jsonLd = [{
 <Layout title={`${wb.title} — Homeschool Workbook ${wb.volume}`} description={wb.summary} jsonLd={jsonLd}>
 <section class="page-header">
   <div class="container content-narrow">
-    <p class="wb-kicker">Operation Granny Files Homeschool Workbook {wb.volume}</p>
+    <p class="wb-kicker">Operation Granny Files Homeschool Workbook {wb.volume}{wb.badge ? ` · ${wb.badge}` : ''}</p>
     <h1>{wb.title}</h1>
+    {wb.subtitle && <p class="wb-sub">{wb.subtitle}</p>}
     <p class="wb-lead">{wb.summary}</p>
+    {wb.former_title && <p class="wb-former">Formerly <em>{wb.former_title}</em>.</p>}
   </div>
 </section>
 <section class="container content-narrow wb-body">
   {wb.units.length > 0 && (
     <>
       <h2>Inside</h2>
-      <ol class="wb-units">{wb.units.map((u) => <li>{u}</li>)}</ol>
+      <ol class="wb-units">{wb.units.map((u: string) => <li>{u}</li>)}</ol>
     </>
   )}
   <dl class="wb-facts">
     <div><dt>For</dt><dd>{wb.audience}</dd></div>
     <div><dt>Format</dt><dd>{wb.format}</dd></div>
-    <div><dt>ISBN</dt><dd>{isbn13}</dd></div>
+    {isbn13 && <div><dt>ISBN</dt><dd>{isbn13}</dd></div>}
     <div><dt>List price</dt><dd>US ${wb.list_price_usd}</dd></div>
   </dl>
   <div class="wb-buy">
     {wb.amazon_asin
       ? <a href={buyWorkbook(wb.volume, 'workbooks')} class="btn btn-primary" target="_blank" rel="noopener">Buy on Amazon</a>
-      : <p class="wb-note">Available in paperback — any bookstore can order it by ISBN {isbn13}.</p>}
-    {pdfUrl && <a href={pdfUrl} class="btn btn-secondary" target="_blank" rel="noopener">Printable PDF · ${gumroad.price_each}</a>}
-    <a href={wb.ogf_url} class="btn btn-secondary" target="_blank" rel="noopener">Free sample &amp; teaching guide at Operation Granny Files &rarr;</a>
+      : isbn13
+        ? <p class="wb-note">Available in paperback — any bookstore can order it by ISBN {isbn13}.</p>
+        : <p class="wb-note">The paperback is coming to Amazon; the printable PDF is available now.</p>}
+    {pdfUrl && <a href={pdfUrl} class="btn btn-secondary" target="_blank" rel="noopener">Printable PDF{wb.pdf_price ? ` · $${wb.pdf_price}` : ''}{wb.pdf_note ? ` (${wb.pdf_note})` : ''}</a>}
+    <a href={wb.free_url ?? wb.ogf_url} class="btn btn-secondary" target="_blank" rel="noopener">{wb.free_label ?? 'Free sample & teaching guide at Operation Granny Files'} &rarr;</a>
   </div>
-  <p style="margin-top:2rem;"><a href="/workbooks">&larr; All three workbooks</a></p>
+  <p style="margin-top:2rem;"><a href="/workbooks">&larr; All workbooks</a></p>
 </section>
 <style>
   .wb-kicker { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-light); margin: 0; }
+  .wb-sub { margin: 0 0 0.5rem; font-style: italic; color: var(--color-text-light); }
   .wb-lead { font-size: 1.15rem; }
+  .wb-former { font-size: 0.95rem; color: var(--color-text-light); }
   .wb-body { padding-bottom: 3rem; }
   .wb-units { padding-left: 1.25rem; line-height: 1.8; }
   .wb-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 2rem 0; }

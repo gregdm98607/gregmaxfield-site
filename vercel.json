@@ -241,6 +241,46 @@
       "permanent": false
     },
     {
+      "source": "/buy/wb4/home-book",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_0040F2A933E1CBC83195062C4EEC8E86_afap_abs&ref_=aa_maas&tag=maas",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb4/tlc-page-top",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_8758399208CE0AA48EE9026F15B6B97D_afap_abs&ref_=aa_maas&tag=maas",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb4/tlc-page-order",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_8758399208CE0AA48EE9026F15B6B97D_afap_abs&ref_=aa_maas&tag=maas",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb4/books-tlc",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_EB0CA1EF107D860216233C51F9614C0C_afap_abs&ref_=aa_maas&tag=maas",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb4/blog",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_0040F2A933E1CBC83195062C4EEC8E86_afap_abs&ref_=aa_maas&tag=maas",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb4/workbooks",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_EB0CA1EF107D860216233C51F9614C0C_afap_abs&ref_=aa_maas&tag=maas",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb4/tup-chapter",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_77FDA15065FC477209F45FAF928245CE_afap_abs&ref_=aa_maas&tag=maas",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb4/home-faq",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_0040F2A933E1CBC83195062C4EEC8E86_afap_abs&ref_=aa_maas&tag=maas",
+      "permanent": false
+    },
+    {
       "source": "/buy/tlc-paperback-bookshop/home-book",
       "destination": "https://bookshop.org/book/9798234031600",
       "permanent": false
@@ -318,6 +358,11 @@
     {
       "source": "/buy/tlc-hardcover-bookshop/home-faq",
       "destination": "https://bookshop.org/book/9798240993114",
+      "permanent": false
+    },
+    {
+      "source": "/buy/complete-set/workbooks",
+      "destination": "https://operationgrannyfiles.gumroad.com/l/complete-set",
       "permanent": false
     }
   ],

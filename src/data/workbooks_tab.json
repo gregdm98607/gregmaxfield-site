@@ -1,0 +1,143 @@
+{
+  "_source": "Workbooks tab copy and the two high-school workbooks. CCO copy packet C-Suite/CCO/_work/GregMaxfield_Workbooks_Tab.md (W-CCO-746, ruling chat-cco-wfsa-transition-48h-veto-1217-20261210), prices and links from C-Suite/CRO/Product_Register.md rows read 2026-12-10. Kept apart from books.json so the registry sync never overwrites it. For WB1-WB3 only the fields listed here override books.json (facts such as ISBN, units and price stay in books.json); WB4 and WB5 carry all their own facts.",
+  "title": "Homeschool Genealogy Workbooks and Research Kits — Greg Maxfield",
+  "description": "Five Operation Granny Files homeschool workbooks (ages 8-18), printable PDF sets, classroom licences and research kits by Greg Maxfield.",
+  "heading": "Operation Granny Files: Workbooks, Sets and Research Kits",
+  "intro": "Five hands-on family history workbooks, adapted from the Operation Granny Files missions. Workbooks 1–3 are for ages 8–14 and are done together, parent and child. Workbooks 4 and 5 open a high school course for ages 14–18, each designed for half a credit. No genealogy experience is needed. Every workbook comes as a paperback or a printable PDF.",
+  "bands": {
+    "a": { "heading": "Ages 8–14 (grades 3–8)" },
+    "b": { "heading": "High school, ages 14–18 (grades 9–12)", "note": "Workbook 6, <em>The Researcher's Toolkit</em>, completes the high school course in January 2027." },
+    "c": { "heading": "For co-ops, classrooms and schools" },
+    "d": { "heading": "Research Kits for adult family historians" },
+    "e": { "heading": "Free to start" }
+  },
+  "complete_set": {
+    "title": "Complete Set, Workbooks 1–3 (printable PDF)",
+    "price": "24.99",
+    "line": "All three workbooks in one printable PDF. Print the pages you need at home.",
+    "path": "/buy/complete-set/workbooks"
+  },
+  "workbooks": [
+    {
+      "slug": "family-history-adventures",
+      "volume": 1,
+      "title": "Introduction to Family History",
+      "former_title": "Family History Adventures",
+      "band": "a",
+      "card_line": "Where most families start: interview a relative, hunt for family documents, draw a family tree, read the census.",
+      "pdf_url": "https://operationgrannyfiles.gumroad.com/l/workbook-1",
+      "pdf_price": null
+    },
+    {
+      "slug": "dna-and-family-tree-building",
+      "volume": 2,
+      "title": "DNA & Family Tree Building",
+      "band": "a",
+      "card_line": "What DNA can and can't tell a family, and how to build a tree that holds up. Test-optional: no kit to buy.",
+      "pdf_url": "https://operationgrannyfiles.gumroad.com/l/workbook-2",
+      "pdf_price": "9.99"
+    },
+    {
+      "slug": "telling-the-story",
+      "volume": 3,
+      "title": "Telling the Story",
+      "band": "a",
+      "card_line": "Turn the research into a family story worth keeping, with a guide on writing about living people.",
+      "pdf_url": "https://operationgrannyfiles.gumroad.com/l/workbook-3",
+      "pdf_price": "9.99"
+    },
+    {
+      "slug": "evidence-and-proof",
+      "volume": 4,
+      "title": "Evidence & Proof",
+      "subtitle": "Thinking Like a Genealogist",
+      "band": "b",
+      "card_line": "Sam is sixteen and has a case he couldn't close. Your student reopens it with eleven facsimile documents and writes a cited proof argument. Designed for 0.5 credit.",
+      "summary": "Sam is sixteen and has a case he couldn't close. Your student reopens it with eleven facsimile documents and writes a cited proof argument. A high school family history course designed for 0.5 credit.",
+      "units": [
+        "Reopen the Case",
+        "Sources, Information, Evidence",
+        "Reading the Old Hand",
+        "The Records That Tell on People",
+        "When the Records Disagree",
+        "Case Closed (For Now)"
+      ],
+      "audience": "Ages 14–18, grades 9–12, designed for 0.5 credit; the parent awards credit.",
+      "format": "Paperback, 8.5 × 11 in, 117 pages",
+      "series": "Operation Granny Files Homeschool Workbooks",
+      "isbn": "9798141346842",
+      "amazon_asin": "B0HR3B8782",
+      "list_price_usd": "14.99",
+      "pages": 117,
+      "pdf_url": "https://operationgrannyfiles.gumroad.com/l/workbook-4",
+      "pdf_price": "9.99",
+      "pdf_note": "Facilitator Key included",
+      "free_label": "Free companion and teaching guide at Operation Granny Files",
+      "free_url": "https://operationgrannyfiles.com/workbooks"
+    },
+    {
+      "slug": "history-lives-here",
+      "volume": 5,
+      "title": "History Lives Here",
+      "subtitle": "Your Family in Its Time and Place",
+      "band": "b",
+      "badge": "New December 2026",
+      "card_line": "A one-semester course in family history and historical context: maps and boundaries, migration, and a Place Study built one unit at a time. Designed for 0.5 credit.",
+      "summary": "A one-semester course in family history and historical context: maps and boundaries, migration, and a Place Study built one unit at a time. Designed for 0.5 credit.",
+      "units": [
+        "Where Was the Line Then? Maps, boundaries and jurisdictions",
+        "On the Move: migration and immigration",
+        "The FAN Club: neighbors, congregations and cemeteries",
+        "In Uniform and on the Home Front: military and pension records",
+        "Ordinary Lives: newspapers, work and the women in the records",
+        "Capstone: a cited contextual family history paper with a map and an oral-history excerpt"
+      ],
+      "audience": "Ages 14–18, grades 9–12, designed for 0.5 credit (about 65–75 hours); the parent awards credit.",
+      "format": "Paperback, 8.5 × 11 in, 140 pages, standard colour",
+      "series": "Operation Granny Files Homeschool Workbooks",
+      "isbn": null,
+      "amazon_asin": null,
+      "list_price_usd": "14.99",
+      "pages": 140,
+      "pdf_url": "https://operationgrannyfiles.gumroad.com/l/workbook-5",
+      "pdf_price": "9.99",
+      "pdf_note": "Facilitator Key included",
+      "free_label": "Free Facilitator Key at Operation Granny Files",
+      "free_url": "https://operationgrannyfiles.com/wb5-key"
+    }
+  ],
+  "licences": [
+    {
+      "title": "Classroom Licence",
+      "who": "one teacher or class leader, up to 30 students, 12 months",
+      "prices": "$39 per workbook, $89 for Workbooks 1–3, $99 for all four",
+      "url": "https://operationgrannyfiles.gumroad.com/l/classroom-licence"
+    },
+    {
+      "title": "Co-op and School Site Licence",
+      "who": "one co-op or school, up to 100 students, 12 months",
+      "prices": "$99 per workbook, $229 for Workbooks 1–3, $249 for all four",
+      "url": "https://operationgrannyfiles.gumroad.com/l/site-licence"
+    }
+  ],
+  "licence_line": "Bookstores and libraries can order any volume by ISBN through Ingram. Larger groups: <a href=\"https://operationgrannyfiles.com/groups\" target=\"_blank\" rel=\"noopener\">operationgrannyfiles.com/groups</a>.",
+  "kits": [
+    {
+      "title": "Brick Walls & Lost Records: A Granny Files Research Kit",
+      "meta": "Printable PDF, 42 pages, $14",
+      "line": "Six research tools from Operation Granny Files, combined into one printable kit for the ancestor you cannot find.",
+      "url": "https://operationgrannyfiles.gumroad.com/l/brick-walls-kit?utm_source=gregmaxfield&utm_medium=site&utm_campaign=granny_kits_w1&utm_content=brickwalls"
+    },
+    {
+      "title": "The DNA Kit: A Granny Files Research Kit",
+      "meta": "Printable PDF, 43 pages, $14",
+      "line": "Four Operation Granny Files tools for reading your DNA results and the conversations they start, in one printable kit.",
+      "url": "https://operationgrannyfiles.gumroad.com/l/dna-kit?utm_source=gregmaxfield&utm_medium=site&utm_campaign=granny_kits_w1&utm_content=dna"
+    }
+  ],
+  "free": [
+    { "label": "Free 10-page sample of Workbook 1", "url": "https://operationgrannyfiles.gumroad.com/l/wb1-free-sample" },
+    { "label": "Free companions, sample units and teaching guides", "url": "https://operationgrannyfiles.com/homeschool" },
+    { "label": "The Operation Granny Files newsletter on Substack", "url": "https://operationgrannyfiles.substack.com" }
+  ]
+}

@@ -1,27 +1,132 @@
 ---
+// Workbooks tab (W-CCO-746 / W-CTO-1102). Copy: src/data/workbooks_tab.json (CCO packet
+// GregMaxfield_Workbooks_Tab.md); facts for WB1-WB3 still come from src/data/books.json.
 import Layout from '../../layouts/Base.astro';
-import WorkbookList from '../../components/WorkbookList.astro';
-import gumroad from '../../data/gumroad.json';
+import { books, buyWorkbook } from '../../data/buy';
+import tab from '../../data/workbooks_tab.json';
+
+// Merge books.json facts (WB1-3) with the tab copy; WB4-5 carry their own facts.
+const cards = tab.workbooks.map((t: any) => {
+  const base: any = books.workbooks.find((b: any) => b.slug === t.slug) ?? {};
+  return { ...base, ...t };
+});
+const bandA = cards.filter((c) => c.band === 'a');
+const bandB = cards.filter((c) => c.band === 'b');
+
+const jsonLd = cards.map((c) => ({
+  '@type': 'Book',
+  name: `${c.title}${c.subtitle ? ` — ${c.subtitle}` : ''}: Operation Granny Files Homeschool Workbook ${c.volume}`,
+  author: { '@type': 'Person', name: 'Greg Maxfield' },
+  ...(c.isbn ? { isbn: c.isbn } : {}),
+  bookFormat: 'https://schema.org/Paperback',
+  educationalLevel: c.band === 'b' ? 'High school' : 'Grades 3-8',
+  typicalAgeRange: c.band === 'b' ? '14-18' : '8-14',
+  isPartOf: { '@type': 'BookSeries', name: 'Operation Granny Files Homeschool Workbooks' },
+  publisher: { '@type': 'Organization', name: 'Silver Sage Books' },
+}));
 ---
-<Layout
-  title="Homeschool Workbooks — Greg Maxfield"
-  description="The Operation Granny Files Homeschool Workbooks: three hands-on family history workbooks for homeschool families."
->
+<Layout title={tab.title} description={tab.description} jsonLd={jsonLd}>
 <section class="page-header">
   <div class="container content-narrow" style="text-align:center;">
-    <h1>Operation Granny Files Homeschool Workbooks</h1>
-    <p>Three hands-on family history workbooks for homeschool families, adapted from the Operation Granny Files missions. Each one turns real genealogy skills into activities a parent and child can do together.</p>
+    <h1>{tab.heading}</h1>
+    <p>{tab.intro}</p>
   </div>
 </section>
-<section class="container" style="padding-bottom:3rem;">
-  <WorkbookList />
-  <p style="text-align:center; margin-top:2rem;">
-    All three as printable PDFs: ${gumroad.bundle.price} for the set, ${gumroad.price_each} each.<br />
-    <a href={gumroad.bundle.url} class="btn btn-primary" target="_blank" rel="noopener" style="margin-top:0.75rem;">Get the Complete Set on Gumroad</a>
-  </p>
-  <p style="text-align:center; margin-top:2rem;">
-    Free sample units, companion pages, and teaching guides live at
-    <a href="https://operationgrannyfiles.com/homeschool" target="_blank" rel="noopener">operationgrannyfiles.com</a>.
+
+<section class="container wbt-band">
+  <h2>{tab.bands.a.heading}</h2>
+  <div class="wbt-grid">
+    {bandA.map((c) => (
+      <article class="wbt-card">
+        <p class="wbt-vol">Workbook {c.volume}</p>
+        <h3><a href={`/workbooks/${c.slug}`}>{c.title}</a></h3>
+        <p>{c.card_line}</p>
+        <p class="wbt-price">Paperback ${c.list_price_usd}{c.pdf_url ? <> · Printable PDF{c.pdf_price ? ` $${c.pdf_price}` : ''}</> : null}</p>
+        <div class="wbt-actions">
+          {c.amazon_asin && <a href={buyWorkbook(c.volume, 'workbooks')} class="btn btn-primary" target="_blank" rel="noopener">Buy on Amazon</a>}
+          {c.pdf_url && <a href={c.pdf_url} class="btn btn-secondary" target="_blank" rel="noopener">Printable PDF</a>}
+          <a href={`/workbooks/${c.slug}`} class="btn btn-ghost">Details &rarr;</a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="wbt-set">
+    <strong>{tab.complete_set.title}: ${tab.complete_set.price}</strong><br />
+    {tab.complete_set.line}<br />
+    <a href={tab.complete_set.path} class="btn btn-primary" target="_blank" rel="noopener">Get the Complete Set</a>
   </p>
 </section>
+
+<section class="container wbt-band">
+  <h2>{tab.bands.b.heading}</h2>
+  <div class="wbt-grid">
+    {bandB.map((c) => (
+      <article class="wbt-card">
+        <p class="wbt-vol">Workbook {c.volume}{c.badge ? <span class="wbt-badge">{c.badge}</span> : null}</p>
+        <h3><a href={`/workbooks/${c.slug}`}>{c.title}</a></h3>
+        {c.subtitle && <p class="wbt-sub">{c.subtitle}</p>}
+        <p>{c.card_line}</p>
+        <p class="wbt-price">Paperback ${c.list_price_usd}{c.pdf_url ? <> · Printable PDF{c.pdf_price ? ` $${c.pdf_price}` : ''}</> : null}</p>
+        <div class="wbt-actions">
+          {c.amazon_asin && <a href={buyWorkbook(c.volume, 'workbooks')} class="btn btn-primary" target="_blank" rel="noopener">Buy on Amazon</a>}
+          {c.pdf_url && <a href={c.pdf_url} class="btn btn-secondary" target="_blank" rel="noopener">Printable PDF</a>}
+          <a href={`/workbooks/${c.slug}`} class="btn btn-ghost">Details &rarr;</a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="wbt-note" set:html={tab.bands.b.note} />
+</section>
+
+<section class="container wbt-band">
+  <h2>{tab.bands.c.heading}</h2>
+  <ul class="wbt-list">
+    {tab.licences.map((l) => (
+      <li>
+        <strong><a href={l.url} target="_blank" rel="noopener">{l.title}</a></strong> ({l.who}): {l.prices}.
+      </li>
+    ))}
+  </ul>
+  <p class="wbt-note" set:html={tab.licence_line} />
+</section>
+
+<section class="container wbt-band">
+  <h2>{tab.bands.d.heading}</h2>
+  <ul class="wbt-list">
+    {tab.kits.map((k) => (
+      <li>
+        <strong><a href={k.url} target="_blank" rel="noopener">{k.title}</a></strong> &mdash; {k.meta}.<br />
+        {k.line}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="container wbt-band" style="padding-bottom:3rem;">
+  <h2>{tab.bands.e.heading}</h2>
+  <ul class="wbt-list">
+    {tab.free.map((f) => (
+      <li><a href={f.url} target="_blank" rel="noopener">{f.label}</a></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .wbt-band { padding-top: 2rem; }
+  .wbt-band h2 { text-align: center; margin-bottom: 1.25rem; }
+  .wbt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .wbt-card { border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius); padding: 1.5rem; background: var(--color-bg); }
+  .wbt-card h3 { margin: 0.25rem 0 0.5rem; }
+  .wbt-card h3 a { color: inherit; text-decoration: none; }
+  .wbt-vol { margin: 0; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-light); }
+  .wbt-badge { display: inline-block; margin-left: 0.6rem; padding: 0.1rem 0.6rem; border: 1px solid var(--color-accent); border-radius: 999px; color: var(--color-accent); font-size: 0.72rem; }
+  .wbt-sub { margin: 0 0 0.5rem; font-style: italic; color: var(--color-text-light); }
+  .wbt-price { font-size: 0.95rem; color: var(--color-text-light); }
+  .wbt-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .wbt-set { text-align: center; margin-top: 2rem; }
+  .wbt-set .btn { margin-top: 0.75rem; }
+  .wbt-note { text-align: center; margin-top: 1.25rem; }
+  .wbt-list { max-width: 44rem; margin: 0 auto; padding-left: 1.25rem; line-height: 1.7; }
+  .wbt-list li { margin-bottom: 0.9rem; }
+</style>
 </Layout>
