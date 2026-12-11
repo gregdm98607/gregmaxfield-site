@@ -2,14 +2,21 @@
   "_note": "Homepage 'What's Next' items. Kept current by the CoS site-upkeep task (facts only; anything announcing new work waits for the Chairman). Items with show_until in the past are hidden at build time.",
   "items": [
     {
-      "title": "Every week on The Unfolding Plot",
-      "body": "The Substack keeps going: a new post each week, with essays, notes from the writing desk, and first looks at new fiction.",
-      "link": { "label": "Subscribe free", "href": "https://gregmaxfield.substack.com/subscribe" }
+      "title": "A new chapter every Tuesday and Friday.",
+      "body": "Winter Fire, Summer Ash runs on The Unfolding Plot, with a weekly letter about the places behind the books.",
+      "link": {
+        "label": "Subscribe free",
+        "href": "https://gregmaxfield.substack.com/subscribe"
+      }
     },
     {
-      "title": "Homeschool Workbooks 2 and 3",
-      "body": "The Operation Granny Files homeschool series is now three volumes, adding DNA & Family Tree Building and Telling the Story.",
-      "link": { "label": "See the workbooks", "href": "/workbooks" }
+      "title": "New this month: Workbook 5, History Lives Here.",
+      "body": "The high school line of the Operation Granny Files workbooks now has two volumes.",
+      "link": {
+        "label": "See the workbooks",
+        "href": "/workbooks"
+      },
+      "show_until": "2026-12-31"
     }
   ]
 }

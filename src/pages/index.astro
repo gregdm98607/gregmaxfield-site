@@ -4,11 +4,18 @@ import { personNode, bookNode, faqNode, FAQ_ITEMS } from '../data/schema';
 import { buyTlc } from '../data/buy';
 import WhatsNext from '../components/WhatsNext.astro';
 import SubstackFeed from '../components/SubstackFeed.astro';
+
+// WFSA Chapter 1 post URL (W-CCO-744 F3). Ch01 publishes at the Thu 12-10 21:45 PT [SIT]; until the live URL
+// is known both Ch01 buttons go to The Unfolding Plot home. Swap this one string, then rebuild.
+const WFSA_CH01 = 'https://gregmaxfield.substack.com';
+const WFSA_WAITLIST = 'https://operationgrannyfiles.kit.com/b09988b561';
+// FAQ visible links: only Amazon /buy redirects and external links open in a new tab.
+const newTab = (h: string) => !h.startsWith('/') || h.startsWith('/buy/');
 ---
 
 <Layout
-	title="Greg Maxfield — Author of The Lund Covenant, Literary Fiction"
-	description="Literary fiction rooted in the American West. Home of The Lund Covenant."
+	title="Greg Maxfield — Winter Fire, Summer Ash, a Serial Novel, and The Lund Covenant"
+	description="Greg Maxfield writes literary fiction of the American West. Read Winter Fire, Summer Ash free as a serial, and The Lund Covenant, available now."
 	jsonLd={[personNode(), bookNode(), faqNode(FAQ_ITEMS)]}
 >
 
@@ -20,8 +27,8 @@ import SubstackFeed from '../components/SubstackFeed.astro';
       <h1>Greg Maxfield</h1>
       <p class="hero-tagline">Literary fiction rooted in the landscape, history, and moral tensions of the American West.</p>
       <div class="hero-cta">
-        <a href="/the-lund-covenant" class="btn btn-primary">Discover The Lund Covenant</a>
-        <a href="https://gregmaxfield.substack.com" class="btn btn-secondary" target="_blank" rel="noopener">Read on Substack</a>
+        <a href={WFSA_CH01} class="btn btn-primary" target="_blank" rel="noopener">Read <em>Winter Fire, Summer Ash</em> free</a>
+        <a href="/the-lund-covenant" class="btn btn-secondary">The Lund Covenant, available now</a>
       </div>
     </div>
     <div class="hero-image">
@@ -35,6 +42,24 @@ import SubstackFeed from '../components/SubstackFeed.astro';
     </div>
   </div>
 </section>
+<!-- NOW SERIALIZING (W-CCO-744 3.2): blurb identical to the Substack About copy of W-CCO-740 -->
+<section id="serial" class="serial-section">
+  <div class="container content-narrow reveal">
+    <p class="serial-kicker">Now on The Unfolding Plot</p>
+    <h2><em>Winter Fire, Summer Ash</em></h2>
+    <p class="serial-blurb">
+      A novel set in Emery County, Utah, told in two voices. One of them belongs to Lisa, who records a podcast,
+      and her episodes run through the book in her own words. A new chapter arrives every Tuesday and Friday at
+      7:00 a.m. Pacific. It is free.
+    </p>
+    <div class="serial-cta">
+      <a href={WFSA_CH01} class="btn btn-primary" target="_blank" rel="noopener">Start with Chapter 1</a>
+      <a href={WFSA_WAITLIST} class="btn btn-ghost" target="_blank" rel="noopener">Get the book when it is ready</a>
+    </div>
+    <h3 class="serial-latest">Latest chapters</h3>
+    <SubstackFeed limit={3} prefix="Chapter " />
+  </div>
+</section>
 <!-- THE BOOK -->
 <section id="the-book" class="book-section">
   <div class="container reveal">
@@ -44,19 +69,16 @@ import SubstackFeed from '../components/SubstackFeed.astro';
       </div>
       <div class="book-details">
         <h2>The Lund Covenant</h2>
-        <p class="book-genre">Literary Fiction &middot; Available Now</p>
+        <p class="book-genre">Available now &middot; Literary fiction</p>
         <p class="book-blurb">
-          A photojournalist returns to the small Utah town he left behind — and finds it tangled in a crisis
+          A photojournalist returns to the small Utah town he left behind and finds it tangled in a crisis
           that forces him to choose between the comfortable silence of home and the cost of seeing clearly.
         </p>
-        <p class="book-blurb">
-          <em>The Lund Covenant</em> is a novel about complicity, memory, and what it means to bear witness
-          in a place that would rather you didn't.
-        </p>
-        <p class="book-comps"><strong>For readers of:</strong> Kent Haruf, Marilynne Robinson, Denis Johnson</p>
+        <p class="book-comps"><strong>For readers of:</strong> Kent Haruf, Marilynne Robinson and Denis Johnson.</p>
         <div class="book-cta">
           <a href={buyTlc('paperback', 'home-book')} class="btn btn-primary" target="_blank" rel="noopener">Order on Amazon</a>
-          <a href="/the-lund-covenant" class="btn btn-secondary">About the Book</a>
+          <a href="/the-lund-covenant/read" class="btn btn-secondary">Read the whole serial free</a>
+          <a href="/the-lund-covenant" class="text-link">About the book &rarr;</a>
         </div>
       </div>
     </div>
@@ -69,19 +91,18 @@ import SubstackFeed from '../components/SubstackFeed.astro';
     <div class="projects-grid">
       <div class="project-card reveal">
         <h3>Operation Granny Files</h3>
-        <p>A family history project that turns genealogy into story — real ancestors, real documents, real narrative. Two thousand readers and counting.</p>
+        <p>A family history project that turns genealogy into story: real ancestors, real documents, real narrative. A free newsletter on Substack.</p>
         <a href="https://operationgrannyfiles.com" class="btn btn-ghost" target="_blank" rel="noopener">Visit OGF &rarr;</a>
       </div>
       <div class="project-card reveal">
         <h3>Homeschool Workbooks</h3>
-        <p>Three hands-on family history workbooks for homeschool families, built from the Operation Granny Files missions. In paperback, or as printable PDFs.</p>
+        <p>Five hands-on family history workbooks, ages 8 to 18, in paperback or as printable PDFs, plus research kits for adults.</p>
         <a href="/workbooks" class="btn btn-ghost">See the workbooks &rarr;</a>
-        <a href="https://operationgrannyfiles.gumroad.com/l/complete-set" class="btn btn-ghost" target="_blank" rel="noopener">Printable PDFs &rarr;</a>
       </div>
       <div class="project-card reveal">
-        <h3>The Unfolding Plot</h3>
-        <p><em>The Lund Covenant</em>, serialized chapter by chapter on Substack — read the novel as it unfolds.</p>
-        <a href="https://gregmaxfield.substack.com" class="btn btn-ghost" target="_blank" rel="noopener">Read on Substack &rarr;</a>
+        <h3>Encyclopedia of Emery County</h3>
+        <p>A free, growing reference work on the history, land and people of Emery County, Utah, the ground both novels stand on.</p>
+        <a href="https://emeryencyclopedia.com" class="btn btn-ghost" target="_blank" rel="noopener">Explore the encyclopedia &rarr;</a>
       </div>
     </div>
   </div>
@@ -127,7 +148,7 @@ import SubstackFeed from '../components/SubstackFeed.astro';
         <div class="faq-item">
           <dt>{item.question}</dt>
           <dd>{item.answer}{item.links && (
-            <span class="faq-links">{item.links.map((l, i) => (<>{i > 0 && ' · '}<a href={l.href} target="_blank" rel="noopener">{l.label}</a></>))}</span>
+            <span class="faq-links">{item.links.map((l, i) => (<>{i > 0 && ' · '}<a href={l.href} {...(newTab(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a></>))}</span>
           )}</dd>
         </div>
       ))}
@@ -173,9 +194,7 @@ import SubstackFeed from '../components/SubstackFeed.astro';
     </div>
 
     <p style="margin-top:1.5rem; font-size:0.9rem;">
-      Already reading? Find Greg on Substack:<br/>
-      <a href="https://gregmaxfield.substack.com" target="_blank" rel="noopener" style="color:var(--color-accent);">The Unfolding Plot</a> &middot;
-      <a href="https://operationgrannyfiles.substack.com" target="_blank" rel="noopener" style="color:var(--color-accent);">Operation Granny Files</a>
+      Reading the serial? <a href="https://gregmaxfield.substack.com/subscribe" target="_blank" rel="noopener" style="color:var(--color-accent);">Get chapters by email on The Unfolding Plot &rarr;</a>
     </p>
   </div>
 </section>
@@ -291,6 +310,14 @@ import SubstackFeed from '../components/SubstackFeed.astro';
     color: var(--color-text);
     line-height: 1.7;
   }
+
+  /* W-CCO-744: now-serializing band */
+  .serial-section { padding: 3rem 1.5rem 2rem; text-align: center; }
+  .serial-kicker { margin: 0; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-light); }
+  .serial-section h2 { margin: 0.25rem 0 1rem; }
+  .serial-blurb { max-width: 40rem; margin: 0 auto 1.5rem; }
+  .serial-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+  .serial-latest { margin: 2.25rem 0 0; font-size: 1.05rem; }
 </style>
 <script>
   // U1: Intersection Observer for active-section highlighting (homepage only).

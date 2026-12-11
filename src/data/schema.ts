@@ -182,36 +182,46 @@ export const FAQ_ITEMS: FaqItem[] = [
 		answer:
 			'Greg Maxfield is an author of literary fiction rooted in the American West and a native of ' +
 			'Emery County, Utah. After three decades in the energy industry he turned full-time to writing. ' +
-			'His debut novel is The Lund Covenant.',
+			'His first novel is The Lund Covenant; his second, Winter Fire, Summer Ash, is running now as a free serial.',
+	},
+	{
+		question: 'What is Winter Fire, Summer Ash?',
+		answer:
+			'A novel set in Emery County, Utah, told in two voices, one of them a podcaster named Lisa. ' +
+			'It is published free on The Unfolding Plot, a chapter every Tuesday and Friday.',
+	},
+	{
+		question: 'How do I read it?',
+		answer:
+			'Start with Chapter 1 on The Unfolding Plot and subscribe free to get each new chapter by email. ' +
+			'Every chapter stays in the archive, in order.',
+	},
+	{
+		question: 'Will Winter Fire, Summer Ash be a book?',
+		answer: 'Yes. Join the waitlist and you will get one email when it is ready.',
 	},
 	{
 		question: 'What is The Lund Covenant about?',
 		answer:
-			'A photojournalist returns to Castle Dale, Utah after his father’s death and uncovers a ' +
+			'A photojournalist returns to Castle Dale, Utah after his father\u2019s death and uncovers a ' +
 			'hidden network of desert humanitarian aid that someone has methodically destroyed. It is a ' +
 			'novel about moral inheritance, complicity, and bearing witness.',
 	},
 	{
 		question: 'Where is Castle Dale, Utah?',
 		answer:
-			'Castle Dale is a small town in Emery County, in the high desert of central Utah — the ' +
+			'Castle Dale is a small town in Emery County, in the high desert of central Utah \u2014 the ' +
 			'landscape where The Lund Covenant is set and where the author grew up.',
-	},
-	{
-		question: 'What books is The Lund Covenant similar to?',
-		answer:
-			'Readers who enjoy the quiet, place-rooted literary fiction of Kent Haruf, Marilynne Robinson, ' +
-			'and Denis Johnson will feel at home with The Lund Covenant.',
 	},
 	{
 		question: 'Where can I buy The Lund Covenant?',
 		answer:
-			'The Lund Covenant is available now in paperback, hardcover, and Kindle editions on Amazon, ' +
-			'and can also be read chapter by chapter as it serializes on Substack.',
+			'Paperback, hardcover and Kindle on Amazon. The whole novel can also be read free, chapter by chapter, on this site.',
 		links: [
 			{ label: 'Paperback', href: buyTlc('paperback', 'home-faq') },
 			{ label: 'Kindle', href: buyTlc('kindle', 'home-faq') },
 			{ label: 'Hardcover', href: buyTlc('hardcover', 'home-faq') },
+			{ label: 'Read it free on this site', href: '/the-lund-covenant/read' },
 		],
 	},
 ];
