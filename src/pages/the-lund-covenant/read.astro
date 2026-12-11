@@ -1,0 +1,76 @@
+---
+// W-CCO-747 / W-CTO-1100: read The Lund Covenant serial from the beginning.
+// Copy packet: C-Suite/CCO/_work/W-CCO-747_TLC_Archive_Page_Packet.md (CCO, 2026-12-10).
+// Chapter list is data (src/data/tlc_serial.json), so the page is a loop, not 60 hand-written links.
+import chapters from '../../data/tlc_serial.json';
+import Layout from '../../layouts/Base.astro';
+import { buyTlc } from '../../data/buy';
+import { personNode } from '../../data/schema';
+
+const first = chapters[0];
+---
+
+<Layout
+	title="Read The Lund Covenant free, all 60 chapters | Greg Maxfield"
+	description="The complete serial of The Lund Covenant, a novel of Castle Dale, Utah, in sixty free chapters, in order."
+	image="/images/og-image.png"
+	jsonLd={[personNode()]}
+>
+
+<section class="book-page-hero tlc-read-hero">
+	<h1>Read <em>The Lund Covenant</em> from the beginning</h1>
+	<div class="tlc-read-intro">
+		<p>
+			Gill Lund drove home to Castle Dale for his father's funeral and expected nothing more.
+			<em>The Lund Covenant</em> ran as a serial on The Unfolding Plot in sixty chapters, from August 2025
+			to November 2026. Every chapter is still there, free, and listed here in order.
+		</p>
+		<p>If you would rather have it in one piece, the book is out in paperback and on Kindle.</p>
+	</div>
+	<div class="buy-buttons">
+		<a href={first.url} class="btn btn-primary">Start with Chapter 1</a>
+		<a href={buyTlc('paperback', 'tlc-page-order')} class="btn btn-secondary" target="_blank" rel="noopener">Get the book</a>
+	</div>
+</section>
+
+<section class="tlc-read-list">
+	<div class="container content-narrow">
+		<h2>The chapters</h2>
+		<ol class="tlc-chapters">
+			{chapters.map((c) => (
+				<li value={c.n}>
+					<span class="tlc-ch-num">Chapter {c.n}</span>
+					<a href={c.url}>{c.title}</a>
+				</li>
+			))}
+		</ol>
+
+		<div class="tlc-read-next">
+			<p>
+				Now running on The Unfolding Plot: <em>Winter Fire, Summer Ash</em>, a new novel, free, a chapter every Tuesday and Friday.
+			</p>
+			<p>
+				<a href="https://gregmaxfield.substack.com/p/winter-fire-summer-ash-serial-novel" class="btn btn-secondary">Read Winter Fire, Summer Ash &rarr;</a>
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.tlc-read-hero { padding-bottom: 1.5rem; }
+	.tlc-read-intro { max-width: 40rem; margin: 1rem auto 1.5rem; text-align: left; }
+	.tlc-read-list { padding: 1.5rem 1.5rem 3rem; }
+	.tlc-read-list h2 { text-align: center; margin-bottom: 1rem; }
+	.tlc-chapters { list-style: none; margin: 0 auto; padding: 0; max-width: 40rem; }
+	.tlc-chapters li { display: flex; gap: 1rem; align-items: baseline; padding: 0.7rem 0; border-top: 1px solid rgba(0,0,0,0.08); }
+	.tlc-chapters li:last-child { border-bottom: 1px solid rgba(0,0,0,0.08); }
+	.tlc-ch-num { flex: 0 0 6.5rem; color: var(--color-text-light); font-size: 0.9rem; letter-spacing: 0.03em; text-transform: uppercase; }
+	.tlc-chapters a { color: var(--color-secondary); font-family: var(--font-heading); font-size: 1.1rem; text-decoration: none; }
+	.tlc-chapters a:hover { color: var(--color-accent); text-decoration: underline; }
+	.tlc-read-next { margin: 2.5rem auto 0; max-width: 40rem; text-align: center; }
+	@media (max-width: 480px) {
+		.tlc-ch-num { flex-basis: 5.5rem; }
+	}
+</style>
+
+</Layout>
