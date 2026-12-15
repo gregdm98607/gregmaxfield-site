@@ -12,10 +12,12 @@ const gumroad = JSON.parse(readFileSync(new URL('../src/data/gumroad.json', impo
 const placements = Object.entries(books.attribution).filter(([k]) => !k.startsWith('_'));
 
 const items = [];
+// WB4/WB5 have no attribution ad group yet (CRO ruling 12-13, W-CRO-470): their /buy redirects go to the clean Amazon URL.
+const untagged = new Set();
 for (const [fmt, f] of Object.entries(books.tlc.formats)) items.push([`tlc-${fmt}`, f.asin]);
 for (const wb of books.workbooks) if (wb.amazon_asin) items.push([`wb${wb.volume}`, wb.amazon_asin]);
 for (const wb of tab.workbooks) {
-  if (wb.amazon_asin && !books.workbooks.some((b) => b.volume === wb.volume)) items.push([`wb${wb.volume}`, wb.amazon_asin]);
+  if (wb.amazon_asin && !books.workbooks.some((b) => b.volume === wb.volume)) { items.push([`wb${wb.volume}`, wb.amazon_asin]); untagged.add(`wb${wb.volume}`); }
 }
 
 const redirects = [];
@@ -23,7 +25,7 @@ const redirects = [];
 const bookshop = Object.entries(books.tlc.formats).filter(([, f]) => f.isbn).map(([fmt, f]) => [`tlc-${fmt}-bookshop`, f.isbn]);
 for (const [key, asin] of items) {
   for (const [placement, tag] of placements) {
-    const live = tag && !String(tag).startsWith('PLACEHOLDER');
+    const live = tag && !String(tag).startsWith('PLACEHOLDER') && !untagged.has(key);
     redirects.push({
       source: `/buy/${key}/${placement}`,
       destination: `https://www.amazon.com/dp/${asin}${live ? `?${tag}` : ''}`,

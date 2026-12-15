@@ -41,7 +41,7 @@ const jsonLd = cards.map((c) => ({
         <p class="wbt-vol">Workbook {c.volume}</p>
         <h3><a href={`/workbooks/${c.slug}`}>{c.title}</a></h3>
         <p>{c.card_line}</p>
-        <p class="wbt-price">Paperback ${c.list_price_usd}{c.pdf_url ? <> · Printable PDF{c.pdf_price ? ` $${c.pdf_price}` : ''}</> : null}</p>
+        <p class="wbt-price">Paperback{c.list_price_usd ? ` $${c.list_price_usd}` : ''}{c.pdf_url ? <> · Printable PDF{c.pdf_price ? ` $${c.pdf_price}` : ''}</> : null}</p>
         <div class="wbt-actions">
           {c.amazon_asin && <a href={buyWorkbook(c.volume, 'workbooks')} class="btn btn-primary" target="_blank" rel="noopener">Buy on Amazon</a>}
           {c.pdf_url && <a href={c.pdf_url} class="btn btn-secondary" target="_blank" rel="noopener">Printable PDF</a>}
@@ -66,7 +66,7 @@ const jsonLd = cards.map((c) => ({
         <h3><a href={`/workbooks/${c.slug}`}>{c.title}</a></h3>
         {c.subtitle && <p class="wbt-sub">{c.subtitle}</p>}
         <p>{c.card_line}</p>
-        <p class="wbt-price">Paperback ${c.list_price_usd}{c.pdf_url ? <> · Printable PDF{c.pdf_price ? ` $${c.pdf_price}` : ''}</> : null}</p>
+        <p class="wbt-price">Paperback{c.list_price_usd ? ` $${c.list_price_usd}` : ''}{c.pdf_url ? <> · Printable PDF{c.pdf_price ? ` $${c.pdf_price}` : ''}</> : null}</p>
         <div class="wbt-actions">
           {c.amazon_asin && <a href={buyWorkbook(c.volume, 'workbooks')} class="btn btn-primary" target="_blank" rel="noopener">Buy on Amazon</a>}
           {c.pdf_url && <a href={c.pdf_url} class="btn btn-secondary" target="_blank" rel="noopener">Printable PDF</a>}

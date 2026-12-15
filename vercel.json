@@ -242,42 +242,82 @@
     },
     {
       "source": "/buy/wb4/home-book",
-      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_0040F2A933E1CBC83195062C4EEC8E86_afap_abs&ref_=aa_maas&tag=maas",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782",
       "permanent": false
     },
     {
       "source": "/buy/wb4/tlc-page-top",
-      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_8758399208CE0AA48EE9026F15B6B97D_afap_abs&ref_=aa_maas&tag=maas",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782",
       "permanent": false
     },
     {
       "source": "/buy/wb4/tlc-page-order",
-      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_8758399208CE0AA48EE9026F15B6B97D_afap_abs&ref_=aa_maas&tag=maas",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782",
       "permanent": false
     },
     {
       "source": "/buy/wb4/books-tlc",
-      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_EB0CA1EF107D860216233C51F9614C0C_afap_abs&ref_=aa_maas&tag=maas",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782",
       "permanent": false
     },
     {
       "source": "/buy/wb4/blog",
-      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_0040F2A933E1CBC83195062C4EEC8E86_afap_abs&ref_=aa_maas&tag=maas",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782",
       "permanent": false
     },
     {
       "source": "/buy/wb4/workbooks",
-      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_EB0CA1EF107D860216233C51F9614C0C_afap_abs&ref_=aa_maas&tag=maas",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782",
       "permanent": false
     },
     {
       "source": "/buy/wb4/tup-chapter",
-      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_77FDA15065FC477209F45FAF928245CE_afap_abs&ref_=aa_maas&tag=maas",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782",
       "permanent": false
     },
     {
       "source": "/buy/wb4/home-faq",
-      "destination": "https://www.amazon.com/dp/B0HR3B8782?maas=maas_adg_0040F2A933E1CBC83195062C4EEC8E86_afap_abs&ref_=aa_maas&tag=maas",
+      "destination": "https://www.amazon.com/dp/B0HR3B8782",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb5/home-book",
+      "destination": "https://www.amazon.com/dp/B0HVPC1SZL",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb5/tlc-page-top",
+      "destination": "https://www.amazon.com/dp/B0HVPC1SZL",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb5/tlc-page-order",
+      "destination": "https://www.amazon.com/dp/B0HVPC1SZL",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb5/books-tlc",
+      "destination": "https://www.amazon.com/dp/B0HVPC1SZL",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb5/blog",
+      "destination": "https://www.amazon.com/dp/B0HVPC1SZL",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb5/workbooks",
+      "destination": "https://www.amazon.com/dp/B0HVPC1SZL",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb5/tup-chapter",
+      "destination": "https://www.amazon.com/dp/B0HVPC1SZL",
+      "permanent": false
+    },
+    {
+      "source": "/buy/wb5/home-faq",
+      "destination": "https://www.amazon.com/dp/B0HVPC1SZL",
       "permanent": false
     },
     {
