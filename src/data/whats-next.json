@@ -2,8 +2,8 @@
   "_note": "Homepage 'What's Next' items. Kept current by the CoS site-upkeep task (facts only; anything announcing new work waits for the Chairman). Items with show_until in the past are hidden at build time.",
   "items": [
     {
-      "title": "A new chapter every Tuesday and Friday.",
-      "body": "Winter Fire, Summer Ash runs on The Unfolding Plot, with a weekly letter about the places behind the books.",
+      "title": "Two chapters a week, Tuesdays and Fridays.",
+      "body": "Winter Fire, Summer Ash runs on The Unfolding Plot.",
       "link": {
         "label": "Subscribe free",
         "href": "https://gregmaxfield.substack.com/subscribe"

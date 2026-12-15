@@ -188,7 +188,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 		question: 'What is Winter Fire, Summer Ash?',
 		answer:
 			'A novel set in Emery County, Utah, told in two voices, one of them a podcaster named Lisa. ' +
-			'It is published free on The Unfolding Plot, a chapter every Tuesday and Friday.',
+			'It is published free on The Unfolding Plot, two chapters a week, on Tuesdays and Fridays at 7:00 a.m. Pacific, with a pause for Christmas and New Year\'s Day.',
 	},
 	{
 		question: 'How do I read it?',
