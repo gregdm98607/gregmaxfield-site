@@ -8,6 +8,9 @@ import SubstackFeed from '../components/SubstackFeed.astro';
 // WFSA Chapter 1 post URL (W-CCO-744 F3). Ch01 publishes at the Thu 12-10 21:45 PT [SIT]; until the live URL
 // is known both Ch01 buttons go to The Unfolding Plot home. Swap this one string, then rebuild.
 const WFSA_CH01 = 'https://gregmaxfield.substack.com';
+// W-CTO-1179: false = 'Coming' variant (CMO W-CMO-588 T3, CCO gate G0) until Ch01 is live; flip to true with the Ch01 URL above, rebuild.
+const WFSA_LIVE = false;
+const WFSA_SUBSCRIBE = 'https://gregmaxfield.substack.com/subscribe';
 const WFSA_WAITLIST = 'https://operationgrannyfiles.kit.com/b09988b561';
 // FAQ visible links: only Amazon /buy redirects and external links open in a new tab.
 const newTab = (h: string) => !h.startsWith('/') || h.startsWith('/buy/');
@@ -45,7 +48,7 @@ const newTab = (h: string) => !h.startsWith('/') || h.startsWith('/buy/');
 <!-- NOW SERIALIZING (W-CCO-744 3.2): blurb identical to the Substack About copy of W-CCO-740 -->
 <section id="serial" class="serial-section">
   <div class="container content-narrow reveal">
-    <p class="serial-kicker">Now on The Unfolding Plot</p>
+    <p class="serial-kicker">{WFSA_LIVE ? 'Now on The Unfolding Plot' : 'Coming to The Unfolding Plot'}</p>
     <h2><em>Winter Fire, Summer Ash</em></h2>
     <p class="serial-blurb">
       A novel set in Emery County, Utah, told in two voices. One of them belongs to Lisa, who records a podcast,
@@ -53,11 +56,13 @@ const newTab = (h: string) => !h.startsWith('/') || h.startsWith('/buy/');
       7:00 a.m. Pacific. It is free.
     </p>
     <div class="serial-cta">
-      <a href={WFSA_CH01} class="btn btn-primary" target="_blank" rel="noopener">Start with Chapter 1</a>
+      <a href={WFSA_LIVE ? WFSA_CH01 : WFSA_SUBSCRIBE} class="btn btn-primary" target="_blank" rel="noopener">{WFSA_LIVE ? 'Start with Chapter 1' : 'Get the first chapter by email'}</a>
       <a href={WFSA_WAITLIST} class="btn btn-ghost" target="_blank" rel="noopener">Get the book when it is ready</a>
     </div>
+    {WFSA_LIVE && (<>
     <h3 class="serial-latest">Latest chapters</h3>
     <SubstackFeed limit={3} prefix="Chapter " />
+    </>)}
   </div>
 </section>
 <!-- THE BOOK -->
