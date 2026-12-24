@@ -174,6 +174,9 @@ export const faqNode = (items: FaqItem[]): Node => ({
 	})),
 });
 
+// W-CTO-1224: single switch for WFSA tense (false = 'Coming' copy). Flip to true with the Ch01 URL in index.astro.
+export const WFSA_LIVE = false;
+
 // Shared FAQ content — reused by the visible FAQ block AND the FAQPage JSON-LD
 // so the two never drift (LLM-01 acceptance criterion).
 export const FAQ_ITEMS: FaqItem[] = [
@@ -182,7 +185,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 		answer:
 			'Greg Maxfield is an author of literary fiction rooted in the American West and a native of ' +
 			'Emery County, Utah. After three decades in the energy industry he turned full-time to writing. ' +
-			'His first novel is The Lund Covenant; his second, Winter Fire, Summer Ash, is running now as a free serial.',
+			'His first novel is The Lund Covenant; his second, Winter Fire, Summer Ash, is ' + (WFSA_LIVE ? 'running now' : 'coming') + ' as a free serial.',
 	},
 	{
 		question: 'What is Winter Fire, Summer Ash?',
@@ -193,8 +196,10 @@ export const FAQ_ITEMS: FaqItem[] = [
 	{
 		question: 'How do I read it?',
 		answer:
-			'Start with Chapter 1 on The Unfolding Plot and subscribe free to get each new chapter by email. ' +
-			'Every chapter stays in the archive, in order.',
+			WFSA_LIVE
+				? 'Start with Chapter 1 on The Unfolding Plot and subscribe free to get each new chapter by email. ' +
+				  'Every chapter stays in the archive, in order.'
+				: 'Subscribe free on The Unfolding Plot to get Chapter 1 by email when it publishes.',
 	},
 	{
 		question: 'Will Winter Fire, Summer Ash be a book?',

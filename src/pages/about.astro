@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Base.astro';
-import { personNode } from '../data/schema';
+import { personNode, WFSA_LIVE } from '../data/schema';
 ---
 
 <Layout
@@ -31,7 +31,7 @@ import { personNode } from '../data/schema';
           His work explores the intersections of family obligation, cultural memory, and moral reckoning
           in places where history isn't past — it's the ground you're standing on. His debut novel,
           <a href="/the-lund-covenant"><em>The Lund Covenant</em></a>, is available now;
-          <em>Winter Fire, Summer Ash</em> is being serialized.
+          <em>Winter Fire, Summer Ash</em> {WFSA_LIVE ? 'is being serialized.' : 'is preparing to publish.'}
         </p>
         <h3 style="margin-top:2rem;">Elsewhere</h3>
         <p>
