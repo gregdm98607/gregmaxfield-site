@@ -175,7 +175,7 @@ export const faqNode = (items: FaqItem[]): Node => ({
 });
 
 // W-CTO-1224: single switch for WFSA tense (false = 'Coming' copy). Flip to true with the Ch01 URL in index.astro.
-export const WFSA_LIVE = false;
+export const WFSA_LIVE = true;
 
 // Shared FAQ content — reused by the visible FAQ block AND the FAQPage JSON-LD
 // so the two never drift (LLM-01 acceptance criterion).
